@@ -1,0 +1,9 @@
+{% extends "ecole/base.html" %}
+{% block titre %}Supprimer{% endblock %}
+{% block contenu %}
+<form class="bloc" method="post">{% csrf_token %}
+  <h1>Supprimer « {{ objet }} » ?</h1>
+  <p>{{ detail }} Cette action est définitive.</p>
+  <div class="actions"><button class="bouton danger">Supprimer</button><a href="{% url 'accueil' %}">Annuler</a></div>
+</form>
+{% endblock %}

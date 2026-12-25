@@ -1,0 +1,9 @@
+{% extends "ecole/base.html" %}
+{% load ecole %}
+{% block contenu %}
+<div class="entete"><h1>Bonjour {{ user.first_name }}</h1></div>
+<div class="deux">
+  <section class="bloc"><h2>Aujourd'hui, {{ aujourdhui|date:"l j F" }}</h2>{% include "ecole/_seances.html" %}<p><a href="{% url 'emploi_du_temps' %}">Voir la semaine</a></p></section>
+  <section class="bloc"><h2>Mes classes</h2>{% if matieres %}<ul class="lignes">{% for m in matieres %}<li><span><a href="{% url 'carnet' m.pk %}"><b>{{ m.libelle }}, {{ m.classe.nom }}</b></a><small>{{ m.effectif }} élèves, {{ m.classe.college }}</small></span><span>{{ m.moyenne|moyenne }}<small>moyenne</small></span></li>{% endfor %}</ul>{% else %}<p>Aucune matière ne vous est attribuée. L'administration peut le faire depuis « Matières ».</p>{% endif %}</section>
+</div>
+{% endblock %}

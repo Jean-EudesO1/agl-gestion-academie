@@ -1,0 +1,7 @@
+{% extends "ecole/base.html" %}
+{% block titre %}Cours et exercices{% endblock %}
+{% block contenu %}
+<div class="entete"><h1>Cours et exercices</h1>
+<form class="en-ligne" method="get"><div class="champ"><label for="matiere">Matière</label><select id="matiere" name="matiere" data-envoi><option value="">Toutes</option>{% for m in matieres %}<option value="{{ m.pk }}"{% if choisie == m.pk|stringformat:"s" %} selected{% endif %}>{{ m.libelle }}</option>{% endfor %}</select></div><noscript><button class="bouton">Afficher</button></noscript></form></div>
+<div class="pile">{% for c in cours %}<article class="bloc"><div><h2>{{ c.titre }}</h2><p class="discret">{{ c.get_type_display }} de {{ c.matiere.libelle|lower }}, publié le {{ c.publie_le|date:"j F" }}</p></div><p class="publication">{{ c.contenu }}</p>{% if c.a_rendre_le %}<p><strong>À rendre le {{ c.a_rendre_le|date:"l j F" }}</strong></p>{% endif %}</article>{% empty %}<section class="bloc"><p>Aucun cours publié pour le moment.</p></section>{% endfor %}</div>
+{% endblock %}

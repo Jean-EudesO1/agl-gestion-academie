@@ -1,0 +1,10 @@
+{% extends "ecole/base.html" %}
+{% block titre %}Appel{% endblock %}
+{% block contenu %}
+<div class="entete"><div><h1>Appel, {{ matiere.libelle }} {{ matiere.classe.nom }}</h1><p>{{ seance.debut|date:"H:i" }} à {{ seance.fin|date:"H:i" }}, {{ seance.salle.numero }}{% if fait %}. Appel déjà fait, vous pouvez le corriger.{% endif %}</p></div>
+<form class="en-ligne" method="get"><div class="champ"><label for="date">Séance du</label><select id="date" name="date" data-envoi>{% for d in dates %}<option value="{{ d|date:'Y-m-d' }}"{% if d == jour %} selected{% endif %}>{{ d|date:"l j F" }}</option>{% endfor %}</select></div><noscript><button class="bouton">Afficher</button></noscript></form></div>
+<form class="bloc" method="post">{% csrf_token %}
+  <ul class="appel">{% for l in lignes %}<li role="group" aria-label="{{ l.eleve }}"><b>{{ l.eleve }}</b><span class="choix">{% for v, t in statuts %}<label><input type="radio" name="p_{{ l.eleve.pk }}" value="{{ v }}"{% if v == l.statut %} checked{% endif %}>{{ t }}</label>{% endfor %}</span><label class="case"><input type="checkbox" name="j_{{ l.eleve.pk }}"{% if l.justifiee %} checked{% endif %}> Justifié</label></li>{% endfor %}</ul>
+  <div class="actions"><button class="bouton">Enregistrer l'appel</button></div>
+</form>
+{% endblock %}

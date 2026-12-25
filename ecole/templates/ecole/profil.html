@@ -1,0 +1,22 @@
+{% extends "ecole/base.html" %}
+{% block titre %}Fiche{% endblock %}
+{% block contenu %}
+<div class="entete"><h1>{{ user }}</h1><button type="button" class="bouton clair" data-imprimer hidden>Imprimer la fiche</button></div>
+<section class="bloc"><dl class="fiche">
+  <div><dt>Rôle</dt><dd>{{ user.get_role_display }}</dd></div>
+  <div><dt>Identifiant</dt><dd>{{ user.username }}</dd></div>
+  <div><dt>Email</dt><dd>{{ user.email|default:"Non renseigné" }}</dd></div>
+  <div><dt>Téléphone</dt><dd>{{ user.telephone|default:"Non renseigné" }}</dd></div>
+  {% if user.role == "ENSEIGNANT" %}
+  <div><dt>Département</dt><dd>{{ user.enseignant.departement }}</dd></div>
+  <div><dt>Prise de fonction</dt><dd>{{ user.enseignant.date_prise_fonction|date:"j F Y" }}</dd></div>
+  <div><dt>Indice</dt><dd>{{ user.enseignant.indice }}</dd></div>
+  {% elif user.role == "ELEVE" %}
+  <div><dt>Classe</dt><dd>{{ user.eleve.classe }}</dd></div>
+  <div><dt>Année d'entrée</dt><dd>{{ user.eleve.annee_entree }}</dd></div>
+  {% endif %}
+</dl></section>
+{% if form %}<form class="bloc" method="post">{% csrf_token %}<h2>Changer de mot de passe</h2>
+<div class="champs">{% for champ in form %}<div class="champ large"><label for="{{ champ.id_for_label }}">{{ champ.label }}</label>{{ champ }}{% for e in champ.errors %}<span class="faute">{{ e }}</span>{% endfor %}</div>{% endfor %}</div>
+<div class="actions"><button class="bouton">Changer le mot de passe</button></div></form>{% endif %}
+{% endblock %}

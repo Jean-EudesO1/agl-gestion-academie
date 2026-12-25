@@ -1,0 +1,22 @@
+{% extends "ecole/base.html" %}
+{% load static ecole %}
+{% block titre %}Notes de {{ matiere }}{% endblock %}
+{% block contenu %}
+{% include "ecole/enseignant/_onglets.html" %}
+{% if erreurs %}<div class="alerte" role="alert"><strong>Rien n'est encore enregistré. À corriger :</strong><ul>{% for e in erreurs %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+{% if evaluations %}
+<form class="bloc" method="post">{% csrf_token %}
+  <div class="defile"><table class="carnet" data-carnet>
+    <thead><tr><th>Élève</th>{% for ev in evaluations %}<th>{{ ev.titre }}<br>{{ ev.date|date:"d/m" }}, coef. {{ ev.coefficient }}<br><a href="{% url 'evaluation_supprimer' matiere.pk ev.pk %}">Supprimer</a></th>{% endfor %}<th>Moyenne</th></tr></thead>
+    <tbody>{% for l in lignes %}<tr><td>{{ l.eleve }}</td>{% for c in l.cases %}<td><input name="{{ c.nom }}" value="{{ c.valeur|saisie }}" inputmode="decimal" autocomplete="off" data-coef="{{ c.evaluation.coefficient }}" aria-label="{{ c.evaluation }}, {{ l.eleve }}"></td>{% endfor %}<td><span data-moyenne>{{ l.moyenne|moyenne }}</span></td></tr>{% endfor %}</tbody>
+    <tfoot><tr><td>Moyenne de la classe</td>{% for ev in evaluations %}<td></td>{% endfor %}<td>{{ moyenne_classe|moyenne }}</td></tr></tfoot>
+  </table></div>
+  <div class="actions"><button class="bouton">Enregistrer les notes</button><span class="discret">Laissez vide pour un élève non noté.</span></div>
+</form>
+{% endif %}
+<form class="bloc" method="post" action="{% url 'evaluation_ajouter' matiere.pk %}">{% csrf_token %}
+  <h2>Ajouter une évaluation</h2>
+  <div class="en-ligne">{% for champ in form %}{% include "ecole/_champ.html" %}{% endfor %}<button class="bouton clair">Ajouter</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'ecole/carnet.js' %}" defer></script>{% endblock %}

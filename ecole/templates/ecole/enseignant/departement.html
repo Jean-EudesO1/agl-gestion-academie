@@ -1,0 +1,10 @@
+{% extends "ecole/base.html" %}
+{% load ecole %}
+{% block titre %}{{ departement.nom }}{% endblock %}
+{% block contenu %}
+<div class="entete"><div><h1>Département {{ departement.nom }}</h1><p>{{ departement.college }}. Moyenne du département : {{ moyenne|moyenne }}</p></div></div>
+<section class="bloc"><table class="empile"><thead><tr><th>Matière</th><th>Enseignant</th><th class="nombre">Moyenne</th><th>Élèves à 10 ou plus</th></tr></thead><tbody>
+{% for m in matieres %}<tr><td><b>{{ m.libelle }}</b>, {{ m.classe.nom }}</td><td data-titre="Enseignant">{{ m.enseignant|default:"Non assigné" }}</td><td class="nombre" data-titre="Moyenne">{{ m.moyenne|moyenne }}</td><td data-titre="Élèves à 10 ou plus">{% if m.reussite is None %}–{% else %}<meter min="0" max="100" low="50" optimum="100" value="{{ m.reussite }}">{{ m.reussite }} %</meter> {{ m.reussite }} %{% endif %}</td></tr>{% endfor %}
+</tbody></table></section>
+<section class="bloc"><h2>Enseignants</h2><ul class="lignes">{% for e in enseignants %}<li><span>{{ e }}</span><span class="discret">{{ e.utilisateur.email }}</span></li>{% endfor %}</ul></section>
+{% endblock %}

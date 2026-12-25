@@ -1,0 +1,8 @@
+{% extends "ecole/base.html" %}
+{% block titre %}Compte créé{% endblock %}
+{% block contenu %}
+<section class="bloc"><h1>Compte créé pour {{ personne }}</h1>
+<p>Transmettez-lui ces informations maintenant : le mot de passe ne sera plus affiché.</p>
+<dl class="fiche"><div><dt>Identifiant</dt><dd class="secret">{{ personne.utilisateur.username }}</dd></div><div><dt>Mot de passe provisoire</dt><dd class="secret">{{ mot_de_passe }}</dd></div></dl>
+<div class="actions"><a class="bouton" href="{% url 'gestion_liste' section %}">C'est noté</a></div></section>
+{% endblock %}

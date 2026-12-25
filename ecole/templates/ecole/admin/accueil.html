@@ -1,0 +1,15 @@
+{% extends "ecole/base.html" %}
+{% load ecole %}
+{% block contenu %}
+<div class="entete"><h1>{{ user.academie }}</h1></div>
+<section class="bloc"><p class="comptes">{% for cle, nom, n in comptes %}<a href="{% url 'gestion_liste' cle %}"><strong>{{ n }}</strong>{{ nom }}</a>{% endfor %}</p></section>
+<div class="deux">
+  <section class="bloc"><h2>À régler</h2>{% if sans_enseignant or sans_seance or sans_responsable %}<ul class="lignes">
+    {% for m in sans_enseignant %}<li><span>{{ m }}<small>Pas d'enseignant</small></span><a href="{% url 'gestion_editer' 'matieres' m.pk %}">Choisir un enseignant</a></li>{% endfor %}
+    {% for m in sans_seance %}<li><span>{{ m }}<small>Aucune séance dans la semaine</small></span><a href="{% url 'gestion_nouveau' 'seances' %}">Ajouter une séance</a></li>{% endfor %}
+    {% for d in sans_responsable %}<li><span>{{ d }}<small>Pas de responsable</small></span><a href="{% url 'gestion_editer' 'departements' d.pk %}">Choisir un responsable</a></li>{% endfor %}
+  </ul>{% else %}<p>Tout est en ordre.</p>{% endif %}</section>
+  <section class="bloc"><h2>Absences à justifier</h2>{% if absents %}<ul class="lignes">{% for e in absents %}<li><span>{{ e }}<small>{{ e.classe.nom }}</small></span><span class="rouge">{{ e.n }} absences</span></li>{% endfor %}</ul>{% else %}<p>Aucun élève n'a plus d'une absence à justifier.</p>{% endif %}</section>
+</div>
+<section class="bloc"><h2>Établissements</h2><table class="empile"><thead><tr><th>Collège</th><th class="nombre">Classes</th><th class="nombre">Élèves</th><th class="nombre">Moyenne</th></tr></thead><tbody>{% for c in colleges %}<tr><td><b>{{ c.nom }}</b><small>{{ c.adresse }}</small></td><td class="nombre" data-titre="Classes">{{ c.n_classes }}</td><td class="nombre" data-titre="Élèves">{{ c.effectif }}</td><td class="nombre" data-titre="Moyenne">{{ c.moyenne|moyenne }}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

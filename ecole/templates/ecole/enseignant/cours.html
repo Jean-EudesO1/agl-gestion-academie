@@ -1,0 +1,7 @@
+{% extends "ecole/base.html" %}
+{% block titre %}Cours de {{ matiere }}{% endblock %}
+{% block contenu %}
+{% include "ecole/enseignant/_onglets.html" %}
+<div class="pile"><p><a class="bouton" href="{% url 'cours_nouveau' matiere.pk %}">Publier un cours ou un exercice</a></p>
+{% for c in matiere.cours.all %}<article class="bloc"><div><h2>{{ c.titre }}</h2><p class="discret">{{ c.get_type_display }} publié le {{ c.publie_le|date:"j F" }}{% if c.a_rendre_le %}, à rendre le {{ c.a_rendre_le|date:"j F" }}{% endif %}</p></div><p class="publication">{{ c.contenu }}</p><div class="actions"><a href="{% url 'cours_editer' matiere.pk c.pk %}">Modifier</a><a href="{% url 'cours_supprimer' matiere.pk c.pk %}">Supprimer</a></div></article>{% empty %}<section class="bloc"><p>Rien de publié pour cette classe.</p></section>{% endfor %}</div>
+{% endblock %}

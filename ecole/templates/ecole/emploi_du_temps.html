@@ -1,0 +1,12 @@
+{% extends "ecole/base.html" %}
+{% load ecole %}
+{% block titre %}Emploi du temps{% endblock %}
+{% block contenu %}
+<div class="entete"><div><h1>Emploi du temps</h1><p>{{ total|heures }} de cours par semaine</p></div><button type="button" class="bouton clair" data-imprimer hidden>Imprimer</button></div>
+<div class="defile"><div class="semaine{% if jours|length == 6 %} six{% endif %}">
+  <div class="colonne-heures"><h2 aria-hidden="true">&nbsp;</h2><div class="heures" aria-hidden="true">{% for h in heures %}<span>{{ h }} h</span>{% endfor %}</div></div>
+  {% for j in jours %}<section><h2{% if j.valeur == aujourdhui %} class="jour-meme"{% endif %}>{{ j.libelle }}</h2>
+    <div class="jour">{% for s in j.seances %}<div class="cours-case t{{ s.teinte }} d{{ s.rang }} l{{ s.duree }}"><strong>{{ s.matiere.libelle }}</strong>{{ s.debut|date:"H:i" }} à {{ s.fin|date:"H:i" }}<br>{{ s.salle.numero }}, {% if user.role == "ENSEIGNANT" %}{{ s.matiere.classe.nom }}<br><a href="{% url 'appel' s.pk %}">Faire l'appel</a>{% else %}{{ s.matiere.enseignant|default:"enseignant à venir" }}{% endif %}</div>{% endfor %}</div>
+  </section>{% endfor %}
+</div></div>
+{% endblock %}

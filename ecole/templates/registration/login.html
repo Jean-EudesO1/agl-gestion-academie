@@ -1,0 +1,34 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGL, gestion d'académie</title>
+  <meta name="description" content="Notes, appel, cours et emploi du temps d'une académie, pour l'administration, les enseignants et les élèves.">
+  <link rel="icon" href="{% static 'ecole/icone.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'ecole/style.css' %}">
+</head>
+<body class="porte">
+  {% if MODE_DEMO %}<div class="bandeau"><p><strong>Démonstration.</strong> L'académie et les personnes sont fictives. Vos essais ne sont visibles que par vous et sont effacés après 24 heures.</p></div>{% endif %}
+  <main>
+    <div class="intro"><h1>Les notes, l'appel et les cours au même endroit</h1>
+    <p>AGL relie l'administration, les enseignants et les élèves d'une académie.</p></div>
+    {% if MODE_DEMO %}
+    <div class="roles">
+      <form method="post" action="{% url 'entrer_demo' 'ELEVE' %}">{% csrf_token %}<button><strong>Élève</strong><span>Voir ses notes, ses absences, ses cours et sa semaine.</span><span>Entrer comme élève</span></button></form>
+      <form method="post" action="{% url 'entrer_demo' 'ENSEIGNANT' %}">{% csrf_token %}<button><strong>Enseignant</strong><span>Saisir les notes, faire l'appel et publier un cours.</span><span>Entrer comme enseignant</span></button></form>
+      <form method="post" action="{% url 'entrer_demo' 'ADMIN' %}">{% csrf_token %}<button><strong>Administration</strong><span>Gérer les classes, les comptes et l'emploi du temps.</span><span>Entrer comme administration</span></button></form>
+    </div>
+    {% else %}
+    <form class="bloc" method="post">{% csrf_token %}
+      {% if form.errors %}<p class="alerte" role="alert">Identifiant ou mot de passe incorrect.</p>{% endif %}
+      <div class="champ"><label for="id_username">Identifiant</label><input id="id_username" name="username" autocomplete="username" autocapitalize="none" required value="{{ form.username.value|default:'' }}"></div>
+      <div class="champ"><label for="id_password">Mot de passe</label><input id="id_password" name="password" type="password" autocomplete="current-password" required></div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="bouton">Se connecter</button>
+    </form>
+    {% endif %}
+  </main>
+  <footer><p>Projet étudiant réalisé en équipe, repris par Jean-Eudes Aka.</p></footer>
+</body>
+</html>

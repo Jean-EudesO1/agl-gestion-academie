@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Accueil{% endblock %} | AGL</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{% static 'ecole/icone.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'ecole/style.css' %}">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  {% if MODE_DEMO %}<div class="bandeau"><p><strong>Démonstration.</strong> Tout est fictif et n'est visible que par vous. N'entrez pas de vraies informations.</p></div>{% endif %}
+  <div class="salle">
+    <header class="tableau">
+      <a class="marque" href="{% url 'accueil' %}"><strong>AGL</strong><span>{{ user.academie|default:"" }}</span></a>
+      <nav aria-label="Menu">{% for e in menu %}<a href="{{ e.adresse }}"{% if e.actif %} aria-current="page"{% endif %}>{{ e.libelle }}</a>{% endfor %}</nav>
+      {% if user.is_authenticated %}<div class="compte">
+        <a href="{% url 'profil' %}">{{ user }}</a>
+        <form method="post" action="{% url 'quitter' %}">{% csrf_token %}<button>{% if MODE_DEMO %}Changer de rôle{% else %}Se déconnecter{% endif %}</button></form>
+      </div>{% endif %}
+    </header>
+    <main id="contenu" class="page">
+      {% for m in messages %}<p class="message {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+      {% block contenu %}{% endblock %}
+    </main>
+  </div>
+  <script src="{% static 'ecole/commun.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

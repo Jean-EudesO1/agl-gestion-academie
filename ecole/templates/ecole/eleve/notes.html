@@ -1,0 +1,16 @@
+{% extends "ecole/base.html" %}
+{% load ecole %}
+{% block titre %}Mes notes{% endblock %}
+{% block contenu %}
+<div class="entete"><div><h1>Mes notes</h1><p>Moyenne générale : {{ generale|moyenne }}</p></div><button type="button" class="bouton clair" data-imprimer hidden>Imprimer</button></div>
+<section class="bloc"><table class="empile">
+  <thead><tr><th>Matière</th><th>Notes</th><th class="nombre">Coefficient</th><th class="nombre">Classe</th><th class="nombre">Moyenne</th></tr></thead>
+  <tbody>{% for m in matieres %}<tr>
+    <td data-titre="Matière"><b>{{ m.libelle }}</b><small>{{ m.enseignant|default:"Enseignant à venir" }}</small></td>
+    <td data-titre="Notes">{% for n in m.mes_notes %}<span title="{{ n.evaluation }}, coefficient {{ n.evaluation.coefficient }}">{{ n.valeur|note }}</span>{% if n.evaluation.coefficient > 1 %} <span class="discret">(coef. {{ n.evaluation.coefficient }})</span>{% endif %}{% if not forloop.last %} ; {% endif %}{% empty %}<span class="discret">Aucune</span>{% endfor %}</td>
+    <td class="nombre" data-titre="Coefficient">{{ m.coefficient }}</td>
+    <td class="nombre" data-titre="Classe">{% if m.moyenne_classe is None %}–{% else %}{{ m.moyenne_classe|floatformat:2 }}{% endif %}</td>
+    <td class="nombre" data-titre="Moyenne">{{ m.moyenne|moyenne }}</td>
+  </tr>{% endfor %}</tbody>
+</table></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "ecole/base.html" %}
+{% block titre %}Absences de {{ matiere }}{% endblock %}
+{% block contenu %}
+{% include "ecole/enseignant/_onglets.html" %}
+<div class="deux">
+<section class="bloc"><h2>Séances de la semaine</h2>{% if seances %}<ul class="lignes">{% for s in seances %}<li><span>{{ s.get_jour_display }}<small>{{ s.debut|date:"H:i" }} à {{ s.fin|date:"H:i" }}, {{ s.salle.numero }}</small></span><a href="{% url 'appel' s.pk %}">Faire l'appel</a></li>{% endfor %}</ul>{% else %}<p>Aucune séance prévue. L'administration les ajoute dans « Emploi du temps ».</p>{% endif %}</section>
+<section class="bloc"><h2>Absences et retards</h2>{% if absences %}<ul class="lignes">{% for p in absences %}<li><span>{{ p.eleve }}<small>{{ p.date|date:"l j F" }}</small></span><span{% if p.statut == "ABSENT" and not p.justifiee %} class="rouge"{% endif %}>{{ p.get_statut_display }}{% if p.justifiee %}, justifié{% endif %}</span></li>{% endfor %}</ul>{% else %}<p>Aucune absence enregistrée.</p>{% endif %}</section>
+</div>
+{% endblock %}

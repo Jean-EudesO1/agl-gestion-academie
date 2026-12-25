@@ -1,0 +1,15 @@
+{% extends "ecole/base.html" %}
+{% load ecole %}
+{% block contenu %}
+<section class="copie">
+  <p class="resultat">{% if generale is None %}Pas encore de note{% else %}<strong>{{ generale|floatformat:2 }}</strong>sur 20{% endif %}</p>
+  <h1>{{ user }}</h1>
+  <p>{{ eleve.classe }}</p>
+  <p>{% if absences %}<a href="{% url 'eleve_absences' %}">{{ absences|heures }} d'absence</a>{% else %}Aucune absence{% endif %}</p>
+</section>
+<div class="deux">
+  <section class="bloc"><h2>Aujourd'hui, {{ aujourdhui|date:"l j F" }}</h2>{% include "ecole/_seances.html" %}<p><a href="{% url 'emploi_du_temps' %}">Voir la semaine</a></p></section>
+  <section class="bloc"><h2>À rendre</h2>{% if devoirs %}<ul class="lignes">{% for d in devoirs %}<li><span>{{ d.titre }}<small>{{ d.matiere.libelle }}</small></span><span>{{ d.a_rendre_le|date:"l j F" }}</span></li>{% endfor %}</ul><p><a href="{% url 'eleve_cours' %}">Voir les cours et exercices</a></p>{% else %}<p>Rien à rendre pour le moment.</p>{% endif %}</section>
+</div>
+<section class="bloc"><h2>Dernières notes</h2>{% if notes %}<ul class="lignes">{% for n in notes %}<li><span>{{ n.evaluation.matiere.libelle }}<small>{{ n.evaluation }}, {{ n.evaluation.date|date:"j F" }}</small></span><b class="{% if n.valeur < 10 %}rouge{% else %}vert{% endif %}">{{ n.valeur|note }}</b></li>{% endfor %}</ul><p><a href="{% url 'eleve_notes' %}">Voir toutes les notes</a></p>{% else %}<p>Les notes apparaîtront ici dès la première évaluation.</p>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "ecole/base.html" %}
+{% block titre %}{{ s.pluriel }}{% endblock %}
+{% block contenu %}
+<div class="entete"><div><h1>{{ s.pluriel }}</h1><p>{{ page.paginator.count }} au total</p></div><a class="bouton" href="{% url 'gestion_nouveau' section %}">{{ s.ajouter }}</a></div>
+<section class="bloc">
+  <form class="recherche" method="get"><input type="search" name="q" value="{{ q }}" aria-label="Rechercher dans {{ s.pluriel|lower }}"><button class="bouton clair">Rechercher</button></form>
+  {% if lignes %}<table class="empile"><thead><tr>{% for titre, f in s.colonnes %}<th>{{ titre }}</th>{% endfor %}<th><span class="evitement">Actions</span></th></tr></thead>
+  <tbody>{% for l in lignes %}<tr>{% for titre, valeur in l.cases %}<td data-titre="{{ titre }}">{% if forloop.first %}<b>{{ valeur }}</b>{% else %}{{ valeur }}{% endif %}</td>{% endfor %}<td><div class="actions"><a href="{% url 'gestion_editer' section l.pk %}">Modifier</a><a href="{% url 'gestion_supprimer' section l.pk %}">Supprimer</a></div></td></tr>{% endfor %}</tbody></table>
+  {% if page.paginator.num_pages > 1 %}<div class="actions">{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Page précédente</a>{% endif %}<span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Page suivante</a>{% endif %}</div>{% endif %}
+  {% elif q %}<p>Aucun résultat pour « {{ q }} ». <a href="{% url 'gestion_liste' section %}">Tout afficher</a></p>{% else %}<p>Rien pour le moment.</p>{% endif %}
+</section>
+{% endblock %}

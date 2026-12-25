@@ -1,0 +1,7 @@
+{% extends "ecole/base.html" %}
+{% load ecole %}
+{% block titre %}Mes absences{% endblock %}
+{% block contenu %}
+<div class="entete"><div><h1>Mes absences</h1><p>{% if total %}{{ total|heures }} d'absence, dont {{ injustifiees|heures }} à justifier{% else %}Aucune absence{% endif %}</p></div></div>
+<section class="bloc">{% if manques %}<ul class="lignes">{% for p in manques %}<li><span>{{ p.seance.matiere.libelle }}<small>{{ p.date|date:"l j F" }}, {{ p.seance.debut|date:"H:i" }} à {{ p.seance.fin|date:"H:i" }}</small></span><span class="{% if p.statut == 'ABSENT' and not p.justifiee %}rouge{% endif %}">{{ p.get_statut_display }}{% if p.justifiee %}, justifié{% elif p.statut == "ABSENT" %}, à justifier{% endif %}</span></li>{% endfor %}</ul>{% else %}<p>Vous avez assisté à tous vos cours, à l'heure.</p>{% endif %}</section>
+{% endblock %}

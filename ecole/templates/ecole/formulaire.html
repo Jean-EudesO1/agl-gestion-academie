@@ -1,0 +1,10 @@
+{% extends "ecole/base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+<div class="entete"><div><h1>{{ titre }}</h1>{% if sous_titre %}<p>{{ sous_titre }}</p>{% endif %}</div></div>
+<form class="bloc" method="post">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alerte" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  <div class="champs">{% for champ in form %}{% if champ.name == "contenu" or champ.name == "titre" %}{% include "ecole/_champ.html" with large=True %}{% else %}{% include "ecole/_champ.html" %}{% endif %}{% endfor %}</div>
+  <div class="actions"><button class="bouton">{{ bouton }}</button></div>
+</form>
+{% endblock %}
