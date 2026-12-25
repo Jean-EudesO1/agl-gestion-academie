@@ -2,6 +2,8 @@
 
 Application web pour gérer les collèges d'une académie : classes, comptes, emploi du temps, notes, appel et cours.
 
+**Essayer en ligne : <https://agl-gestion-academie.onrender.com>** (l'hébergement gratuit se met en veille, la première ouverture peut prendre une minute).
+
 Dans la démonstration, l'académie et toutes les personnes sont fictives.
 
 ![Accueil d'un élève, présenté comme une copie corrigée avec sa moyenne](docs/captures/eleve.png)
